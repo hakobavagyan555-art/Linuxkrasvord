@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux | Ինտերակտիվ խաչբառ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+
+<header>
+    <div class="brand">
+        <span class="brand-icon">🐧</span>
+        LINUX <small>INTERACTIVE</small>
+    </div>
+
+    <div class="score">
+        ⭐ <span id="score">0</span> / 6
+    </div>
+</header>
+
+<main>
+
+    <section class="intro">
+        <div class="tag">
+            ✦ ԻՆՏԵՐԱԿՏԻՎ ԽԱՉԲԱՌ
+        </div>
+
+        <h1>Linux <span>Crossword</span></h1>
+
+        <p>
+            Լինուքս համակարգի գործունեության հիմնական
+            սկզբունքը և հնարավորությունները
+        </p>
+    </section>
+
+    <div class="progress">
+        <div id="progressBar"></div>
+    </div>
+
+    <div class="progress-info">
+        <span>Խաղի առաջընթացը</span>
+        <span id="percent">0%</span>
+    </div>
+
+    <section class="game">
+
+        <!-- ԽԱՉԲԱՌԻ ԴԱՇՏ -->
+
+        <div class="panel board-panel">
+
+            <div class="panel-title">
+                <span>▦</span> Խաչբառի դաշտ
+            </div>
+
+            <div id="board"></div>
+
+            <div class="legend">
+                <span><i class="blue"></i> Ընտրված բառ</span>
+                <span><i class="green"></i> Ճիշտ</span>
+                <span><i class="purple"></i> Ակտիվ վանդակ</span>
+            </div>
+
+        </div>
+
+        <!-- ՀԱՐՑԵՐ -->
+
+        <div class="panel questions-panel">
+
+            <div class="panel-title">
+                <span>❔</span> Հարցեր
+            </div>
+
+            <p class="hint-text">
+                Ընտրիր հարցը կամ խաչբառի վանդակը։
+            </p>
+
+            <div id="questions"></div>
+
+        </div>
+
+    </section>
+
+    <!-- ԱԿՏԻՎ ՀԱՐՑ -->
+
+    <section class="panel active-panel">
+
+        <div class="tag">ԸՆՏՐՎԱԾ ՀԱՐՑ</div>
+
+        <h2 id="activeQuestion"></h2>
+
+        <p id="wordLength"></p>
+
+        <div class="actions">
+
+            <button class="btn primary" onclick="checkWord()">
+                ✓ Ստուգել բառը
+            </button>
+
+            <button class="btn hint" onclick="revealLetter()">
+                💡 Բացել տառը
+            </button>
+
+            <button class="btn secondary" onclick="nextWord()">
+                Հաջորդ հարցը →
+            </button>
+
+        </div>
+
+        <div id="message" aria-live="polite"></div>
+
+    </section>
+
+    <!-- ՀԱՅԵՐԵՆ ՍՏԵՂՆԱՇԱՐ -->
+
+    <section class="panel keyboard-panel">
+
+        <div class="panel-title">
+            ⌨ Հայերեն ստեղնաշար
+        </div>
+
+        <p class="hint-text">
+            Կարող ես տառերը գրել համակարգչի
+            ստեղնաշարով կամ սեղմել այստեղ։
+        </p>
+
+        <div id="keyboard"></div>
+
+    </section>
+
+    <div class="bottom-actions">
+
+        <button class="btn secondary" onclick="checkAll()">
+            ✓ Ստուգել ամբողջ խաչբառը
+        </button>
+
+        <button class="btn reset" onclick="resetGame()">
+            ↻ Սկսել նորից
+        </button>
+
+    </div>
+
+</main>
+
+<!-- ՀԱՂԹԱՆԱԿԻ ՊԱՏՈՒՀԱՆ -->
+
+<div id="victory" class="overlay hidden">
+
+    <div class="victory-card">
+
+        <div class="trophy">🏆</div>
+
+        <h2>Շնորհավորում ենք։</h2>
+
+        <p>
+            Դու հաջողությամբ ավարտեցիր
+            Linux խաչբառը։
+        </p>
+
+        <div class="victory-score">
+            6 / 6
+        </div>
+
+        <button class="btn primary" onclick="resetGame()">
+            Խաղալ նորից ↻
+        </button>
+
+    </div>
+
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
